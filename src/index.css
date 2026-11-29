@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-berry: #4A152C;
+  --color-rose: #C24172;
+  --color-blush: #FDF6F8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    color: #4A152C;
+    background-color: #FDF6F8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.card-surface {
+  background-color: #ffffff;
+  border: 1px solid rgba(194, 65, 114, 0.18);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
