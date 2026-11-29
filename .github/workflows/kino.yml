@@ -28,7 +28,7 @@ jobs:
           if [ -f package.json ]; then
             npm install --legacy-peer-deps
             npm run build
-            rm -rf src node_modules package.json package-lock.json tsconfig.json vite.config.ts metadata.json .env.example .gitignore supabase_schema.sql
+            rm -rf src node_modules package.json package-lock.json tsconfig.json vite.config.ts metadata.json .env.example .gitignore
             if [ -d dist ]; then
               cp -r dist/* .
               rm -rf dist
@@ -48,33 +48,14 @@ jobs:
             sed -i '/gtag(/d' "$html_file"
           done
 
-      - name: Minify and Obfuscate JS and HTML
+      - name: Minify JS and HTML
         run: |
-          npm install -g terser@5 javascript-obfuscator@4 html-minifier@4.0.0
-
           find . -maxdepth 4 -type f -name "*.js" | while read -r js_file; do
-            terser "$js_file" --compress --mangle -o "$js_file"
-            javascript-obfuscator "$js_file" \
-              --output "$js_file" \
-              --compact true \
-              --identifier-names-generator hexadecimal \
-              --string-array true \
-              --string-array-encoding rc4 \
-              --string-array-rotate true \
-              --string-array-shuffle true \
-              --string-array-threshold 0.8 \
-              --split-strings true \
-              --split-strings-chunk-length 6 \
-              --dead-code-injection false \
-              --control-flow-flattening false \
-              --rename-globals false \
-              --self-defending false \
-              --debug-protection false \
-              --target browser
+            npx terser "$js_file" --compress --mangle -o "$js_file"
           done
 
           find . -maxdepth 4 -type f -name "*.html" | while read -r html_file; do
-            html-minifier \
+            npx html-minifier@4.0.0 \
               --collapse-whitespace \
               --remove-comments \
               --remove-redundant-attributes \
@@ -93,6 +74,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: build, clean waste, obfuscate, and minify html/js"
+            git commit -m "chore: build, clean waste, and minify html/js"
             git push
           fi
